@@ -323,7 +323,7 @@ function PreviewFrame({
       <div
         className={
           url
-            ? "flex min-h-[360px]"
+            ? "h-[75vh] min-h-[520px] w-full overflow-hidden"
             : `flex min-h-[360px] items-center justify-center ${device === "mobile" ? "p-4" : "p-8"}`
         }
       >

@@ -185,15 +185,13 @@ function MinimalNav() {
 
 function LiveTemplate() {
   return (
-    <div className="w-full self-stretch">
-      <iframe
-        src="https://hasandrone.vercel.app/"
-        title="Hasan Drone live landing template"
-        loading="lazy"
-        className="block h-[560px] w-full bg-background"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-      />
-    </div>
+    <iframe
+      src="https://hasandrone.vercel.app/"
+      title="Hasan Drone live landing template"
+      loading="lazy"
+      className="block h-full w-full bg-background"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+    />
   )
 }
 
