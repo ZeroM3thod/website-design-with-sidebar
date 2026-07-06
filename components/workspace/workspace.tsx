@@ -304,18 +304,16 @@ function PreviewFrame({
     >
       {/* Chrome bar */}
       <div className="flex items-center gap-2 border-b-2 border-foreground px-3 py-2">
-        <span className="w-2.5 h-2.5 border border-foreground" />
-        <span className="w-2.5 h-2.5 border border-foreground" />
-        <span className="w-2.5 h-2.5 border border-foreground" />
+        <span className="w-2.5 h-2.5 border border-foreground bg-[#ea580c]" />
+        <span className="w-2.5 h-2.5 border border-foreground bg-emerald-500" />
+        <span className="w-2.5 h-2.5 border border-foreground bg-sky-500" />
         {url ? (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-3 flex-1 truncate border border-foreground/20 bg-secondary/40 px-2 py-0.5 text-[10px] font-mono text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
-          >
-            {url}
-          </a>
+          <div className="ml-3 flex flex-1 items-center gap-2 border border-foreground/20 bg-secondary/40 px-2 py-0.5">
+            <span className="inline-block h-1.5 w-1.5 animate-pulse bg-emerald-500" />
+            <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+              Live Preview
+            </span>
+          </div>
         ) : (
           <div className="ml-3 flex-1 h-5 border border-foreground/20 bg-secondary/40" />
         )}
