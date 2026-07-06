@@ -7,6 +7,7 @@ export type RegistryItem = {
   description: string
   preview: ReactNode
   code: string
+  url?: string
 }
 
 export type RegistryCategory = {
@@ -184,29 +185,14 @@ function MinimalNav() {
 
 function LiveTemplate() {
   return (
-    <div className="w-full">
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-[9px] font-mono uppercase tracking-widest text-muted-foreground">
-          live_embed.hasandrone
-        </span>
-        <a
-          href="https://hasandrone.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[9px] font-mono uppercase tracking-widest text-[#ea580c] hover:underline"
-        >
-          Open ↗
-        </a>
-      </div>
-      <div className="w-full overflow-hidden border-2 border-foreground bg-background">
-        <iframe
-          src="https://hasandrone.vercel.app/"
-          title="Hasan Drone live landing template"
-          loading="lazy"
-          className="block h-[520px] w-full"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-        />
-      </div>
+    <div className="w-full self-stretch">
+      <iframe
+        src="https://hasandrone.vercel.app/"
+        title="Hasan Drone live landing template"
+        loading="lazy"
+        className="block h-[560px] w-full bg-background"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+      />
     </div>
   )
 }
@@ -442,7 +428,7 @@ export const registry: RegistryCategory[] = [
     name: "Landing Pages",
     label: "LANDING",
     items: [
-      { slug: "live-template", name: "Live Template", description: "Full landing template rendered live in an embedded preview.", preview: <LiveTemplate />, code: codes.liveTemplate },
+      { slug: "live-template", name: "Live Template", description: "Full landing template rendered live in an embedded preview.", preview: <LiveTemplate />, code: codes.liveTemplate, url: "https://hasandrone.vercel.app/" },
       { slug: "hero-split", name: "Hero Split", description: "Two-column hero with headline and illustration.", preview: <HeroSplit />, code: codes.heroSplit },
       { slug: "minimal-nav", name: "Minimal Nav", description: "Compact navigation bar with brand and login.", preview: <MinimalNav />, code: codes.minimalNav },
     ],

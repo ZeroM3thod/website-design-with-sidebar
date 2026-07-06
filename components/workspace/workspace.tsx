@@ -50,9 +50,9 @@ type WorkspaceProps = {
 }
 
 export function Workspace({ locked = false }: WorkspaceProps) {
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({ components: true })
-  const [activeCat, setActiveCat] = useState(registry[0].slug)
-  const [activeItem, setActiveItem] = useState(registry[0].items[0].slug)
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({ components: true, landing: true })
+  const [activeCat, setActiveCat] = useState("landing")
+  const [activeItem, setActiveItem] = useState("live-template")
   const [tab, setTab] = useState<"preview" | "code">("preview")
   const [device, setDevice] = useState<Device>("desktop")
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -269,7 +269,9 @@ export function Workspace({ locked = false }: WorkspaceProps) {
         {/* Body */}
         <div className="flex-1 p-4 lg:p-8 dot-grid-bg">
           {tab === "preview" ? (
-            <PreviewFrame device={device}>{item.preview}</PreviewFrame>
+            <PreviewFrame device={device} url={item.url}>
+              {item.preview}
+            </PreviewFrame>
           ) : locked ? (
             <LockedCode />
           ) : (
@@ -283,7 +285,15 @@ export function Workspace({ locked = false }: WorkspaceProps) {
 
 /* --------------------------- Browser-like frame --------------------------- */
 
-function PreviewFrame({ device, children }: { device: Device; children: React.ReactNode }) {
+function PreviewFrame({
+  device,
+  url,
+  children,
+}: {
+  device: Device
+  url?: string
+  children: React.ReactNode
+}) {
   const isDesktop = device === "desktop"
   return (
     <motion.div
@@ -292,17 +302,30 @@ function PreviewFrame({ device, children }: { device: Device; children: React.Re
       style={{ width: DEVICE_WIDTH[device], maxWidth: "100%" }}
       className={`mx-auto border-2 border-foreground bg-background ${isDesktop ? "max-w-4xl" : ""}`}
     >
-      {/* Chrome bar (no URL shown) */}
+      {/* Chrome bar */}
       <div className="flex items-center gap-2 border-b-2 border-foreground px-3 py-2">
         <span className="w-2.5 h-2.5 border border-foreground" />
         <span className="w-2.5 h-2.5 border border-foreground" />
         <span className="w-2.5 h-2.5 border border-foreground" />
-        <div className="ml-3 flex-1 h-5 border border-foreground/20 bg-secondary/40" />
+        {url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-3 flex-1 truncate border border-foreground/20 bg-secondary/40 px-2 py-0.5 text-[10px] font-mono text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+          >
+            {url}
+          </a>
+        ) : (
+          <div className="ml-3 flex-1 h-5 border border-foreground/20 bg-secondary/40" />
+        )}
       </div>
       <div
-        className={`flex min-h-[360px] items-center justify-center ${
-          device === "mobile" ? "p-4" : "p-8"
-        }`}
+        className={
+          url
+            ? "flex min-h-[360px]"
+            : `flex min-h-[360px] items-center justify-center ${device === "mobile" ? "p-4" : "p-8"}`
+        }
       >
         {children}
       </div>
