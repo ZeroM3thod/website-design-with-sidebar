@@ -3,21 +3,21 @@
 import { useEffect, useState } from "react"
 
 const LOG_LINES = [
-  "> Initializing AI pipeline...",
-  "> Loading model weights: 2.4GB",
-  "> Connecting to data stream...",
-  "> Analyzing codebase...",
-  "> Running inference: batch_01",
-  "> Optimization pass: 1/3",
-  "> Optimization pass: 2/3",
-  "> Optimization pass: 3/3",
-  "> 98% Optimized",
-  "> Deploying to edge nodes...",
-  "> Status: OPERATIONAL",
-  "> Latency: 12ms p99",
-  "> Throughput: 14.2k req/s",
-  "> Memory: 847MB / 2048MB",
-  "> --------- CYCLE COMPLETE ---------",
+  "> npx sys.int@latest add",
+  "> Fetching registry index...",
+  "> Resolving components: 47",
+  "> Installing brutal-button...",
+  "> Installing terminal-card...",
+  "> Installing marquee-ticker...",
+  "> Writing components/ui/...",
+  "> Merging globals.css tokens...",
+  "> Formatting with prettier...",
+  "> Typecheck: passed",
+  "> 0 errors, 0 warnings",
+  "> Runtime deps added: 0",
+  "> Bundle impact: 12.4kb gz",
+  "> Status: READY",
+  "> --------- INSTALL COMPLETE ---------",
 ]
 
 export function TerminalCard() {
