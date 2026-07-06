@@ -145,7 +145,7 @@ export function AboutSection() {
 
           <Image
             src="/images/about-isometric.jpg"
-            alt="Isometric view of AI infrastructure with server racks and data pipelines"
+            alt="Isometric view of a brutalist component library gallery with UI blocks and modules"
             fill
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -191,9 +191,9 @@ export function AboutSection() {
                 transition={{ duration: 0.5, delay: 0.2, ease }}
                 className="text-2xl lg:text-3xl font-mono font-bold tracking-tight uppercase text-balance"
               >
-                Infrastructure built for
+                A component library built for
                 <br />
-                <span className="text-[#ea580c]">raw intelligence</span>
+                <span className="text-[#ea580c]">raw shipping speed</span>
               </motion.h2>
 
               <motion.div
@@ -204,15 +204,15 @@ export function AboutSection() {
                 className="flex flex-col gap-4"
               >
                 <p className="text-xs lg:text-sm font-mono text-muted-foreground leading-relaxed">
-                  We engineer the substrate layer that sits between your models
-                  and your users. No abstractions. No magic. Just deterministic
-                  routing, sub-5ms inference, and transparent operational control
-                  across every edge node in the network.
+                  Every component ships as plain, readable source. No black
+                  boxes. No lock-in. Just accessible markup, sensible defaults,
+                  and copy-paste code you own outright — dropped straight into
+                  your project.
                 </p>
                 <p className="text-xs lg:text-sm font-mono text-muted-foreground leading-relaxed">
-                  Founded by systems engineers who spent a decade building
-                  distributed compute at hyperscale. We believe AI infrastructure
-                  should be inspectable, auditable, and brutally fast.
+                  Built by front-end engineers who spent a decade shipping
+                  design systems in production. We believe UI code should be
+                  inspectable, themeable, and brutally fast to integrate.
                 </p>
               </motion.div>
 

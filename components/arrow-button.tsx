@@ -37,10 +37,10 @@ export function ArrowButton({
 
   const inner = (
     <>
-      {/* sliding orange fill */}
+      {/* sliding orange fill — triggers on hover, focus, and click/tap */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 z-0 origin-left scale-x-0 bg-[#ea580c] transition-transform duration-300 ease-out group-hover:scale-x-100"
+        className="absolute inset-0 z-0 origin-left scale-x-0 bg-[#ea580c] transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 group-active:scale-x-100"
       />
       <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center bg-[#ea580c]">
         <ArrowRight
@@ -50,7 +50,7 @@ export function ArrowButton({
         />
       </span>
       <span
-        className={`relative z-10 py-2.5 transition-colors duration-300 group-hover:text-white ${
+        className={`relative z-10 py-2.5 transition-colors duration-300 group-hover:text-white group-focus-visible:text-white group-active:text-white ${
           full ? "flex-1 px-5 text-center" : "px-5"
         }`}
       >

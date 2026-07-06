@@ -48,7 +48,7 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.45, ease }}
           className="text-xs lg:text-sm text-muted-foreground max-w-md mb-6 leading-relaxed font-mono"
         >
-          SYS.INT is a brutalist UI library for AI and infra products. Components, animated effects, blocks, and full landing templates — with live previews and copy-paste source.
+          SYS.INT is a brutalist open-source component library for the web. Components, animated effects, blocks, and full landing templates — with live previews and copy-paste source.
         </motion.p>
 
         {/* CTA Button */}
